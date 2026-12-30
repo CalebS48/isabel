@@ -1,825 +1,1642 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isabel Ballard | Strategic Communications & PR</title>
-    
+    <meta name="theme-color" content="#D6E7F0">
+    <title>Isabel Ballard | Advertising, Public Relations &amp; Bel's Banners</title>
+    <meta name="description"
+        content="Advertising and Public Relations portfolio, academic honors, Abilities Workshop internship, Theta Alpha leadership, and Bel's Banners by Isabel Ballard at UCF.">
+
+    <meta property="og:title" content="Isabel Ballard | Advertising, PR &amp; Bel's Banners">
+    <meta property="og:description"
+        content="Strategic storytelling, brand campaigns, media relations, academic honors, and custom painted event banners (@bels_banners).">
+    <meta property="og:type" content="website">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ==========================================================================
-           1. CORE VARIABLES - EDITORIAL THEME
-           ========================================================================== */
-        :root {
-            --bg-body: #FCF3F6;        
-            --accent-blue: #6495ED;    
-            --text-dark: #0f172a;      
-            --text-light: #475569;
-            --white: #FFFFFF;
-            --border-color: #cbd5e1;
-            
-            --font-display: 'Playfair Display', serif;
-            --font-sans: 'Outfit', sans-serif;
-            
-            --container-width: 1200px;
-            --section-padding: 120px 20px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: var(--font-sans);
-            color: var(--text-dark);
-            background-color: var(--bg-body);
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-            line-height: 1.6;
-        }
-
-        /* ==========================================================================
-           2. EDITORIAL TYPOGRAPHY & UTILITIES
-           ========================================================================== */
-        h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; }
-        
-        .container { max-width: var(--container-width); margin: 0 auto; padding: var(--section-padding); }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-
-        .section-title {
-            font-size: clamp(3rem, 6vw, 4.5rem);
-            font-weight: 900;
-            color: var(--text-dark);
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-
-        .section-subtitle {
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent-blue);
-            font-weight: 700;
-        }
-
-        .btn-editorial {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 40px;
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--white);
-            background: var(--text-dark);
-            border: 1px solid var(--text-dark);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .btn-editorial::after {
-            content: '';
-            position: absolute;
-            top: 6px; left: 6px;
-            width: 100%; height: 100%;
-            border: 1px solid var(--text-dark);
-            z-index: -1;
-            transition: all 0.3s ease;
-        }
-
-        .btn-editorial:hover {
-            background: var(--accent-blue);
-            border-color: var(--accent-blue);
-        }
-
-        .btn-editorial:hover::after {
-            top: 0; left: 0;
-            border-color: var(--accent-blue);
-        }
-
-        /* ==========================================================================
-           3. NAVIGATION
-           ========================================================================== */
-        .top-nav {
-            position: fixed;
-            top: 0; left: 0; width: 100%;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-body);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 3000;
-            transition: padding 0.3s ease;
-        }
-
-        .nav-brand {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--text-dark);
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-brand span { color: var(--accent-blue); }
-
-        .menu-toggle {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            z-index: 3001;
-        }
-
-        .menu-toggle span {
-            display: block;
-            width: 35px;
-            height: 2px;
-            background: var(--text-dark);
-            transition: all 0.3s;
-        }
-
-        .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--accent-blue); }
-        .menu-toggle.active span:nth-child(2) { opacity: 0; }
-        .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--accent-blue); }
-
-        .nav-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100vh;
-            background: var(--text-dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-            z-index: 2999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .nav-overlay.active { opacity: 1; pointer-events: all; }
-
-        .nav-overlay a {
-            font-family: var(--font-display);
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--white);
-            text-decoration: none;
-            transition: color 0.2s, transform 0.2s;
-            text-transform: uppercase;
-        }
-
-        .nav-overlay a:hover { color: var(--accent-blue); transform: translateX(10px); }
-
-        /* ==========================================================================
-           4. HERO
-           ========================================================================== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 100px 20px 0;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            text-align: center;
-        }
-
-        .hero-pretitle {
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--accent-blue);
-            font-weight: 700;
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .hero-title {
-            font-size: clamp(4rem, 10vw, 9rem);
-            font-weight: 900;
-            line-height: 0.9;
-            color: var(--text-dark);
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            margin-bottom: 30px;
-        }
-
-        .hero-title i {
-            font-style: italic;
-            color: var(--accent-blue);
-            font-weight: 400;
-        }
-
-        .hero-desc {
-            font-size: 1.3rem;
-            max-width: 600px;
-            margin: 0 auto 50px;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        .marquee-container {
-            width: 100%;
-            overflow: hidden;
-            background: var(--text-dark);
-            padding: 15px 0;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            border-top: 1px solid var(--accent-blue);
-            border-bottom: 1px solid var(--accent-blue);
-        }
-
-        .marquee-text {
-            display: inline-block;
-            white-space: nowrap;
-            font-family: var(--font-sans);
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--white);
-            animation: marquee 20s linear infinite;
-        }
-
-        .marquee-text span { color: var(--accent-blue); margin: 0 15px; }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* ==========================================================================
-           5. ABOUT - PERFECTLY CROPPED HEADSHOT
-           ========================================================================== */
-        .about-section { background: var(--white); }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        /* Image Wrapper handles the blue offset shadow */
-        .about-image-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 450px;
-            margin: 0 auto;
-        }
-
-        .about-image-wrapper::before {
-            content: '';
-            position: absolute;
-            top: 20px; left: 20px;
-            width: 100%; height: 100%;
-            background: var(--accent-blue);
-            z-index: 1;
-        }
-
-        /* The container handles the aspect ratio and hides overflow */
-        .about-image-container {
-            width: 100%;
-            aspect-ratio: 4/5;
-            position: relative;
-            z-index: 2;
-            overflow: hidden;
-            background: var(--bg-body);
-        }
-
-        /* The image perfectly fills the container without squishing */
-        .about-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%; /* Keeps focus slightly higher up (on the face) */
-            filter: grayscale(20%);
-            transition: filter 0.5s ease, transform 0.5s ease;
-        }
-
-        .about-image-wrapper:hover .about-image-container img { 
-            filter: grayscale(0%);
-            transform: scale(1.03);
-        }
-
-        .about-text h3 {
-            font-size: 3rem;
-            margin-bottom: 30px;
-            color: var(--text-dark);
-        }
-
-        .about-text p {
-            font-size: 1.15rem;
-            margin-bottom: 25px;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        .skills-container {
-            margin-top: 40px;
-            padding-top: 40px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            list-style: none;
-        }
-
-        .skills-list li {
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 8px 16px;
-            border: 1px solid var(--text-dark);
-            color: var(--text-dark);
-        }
-
-        /* ==========================================================================
-           6. THE JOURNEY
-           ========================================================================== */
-        .experience-section { background: var(--bg-body); }
-
-        .resume-display-box {
-            max-width: 800px;
-            margin: 0 auto 80px;
-            text-align: center;
-        }
-
-        .resume-img-wrapper {
-            position: relative;
-            margin-bottom: 30px;
-            padding: 10px;
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
-        }
-
-        .resume-img-wrapper:hover { transform: translateY(-5px); }
-
-        .resume-img-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border: 1px solid var(--border-color);
-        }
-
-        .timeline-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 40px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .timeline-item {
-            background: var(--white);
-            padding: 40px;
-            border-left: 4px solid var(--accent-blue);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-            transition: all 0.3s;
-        }
-
-        .timeline-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        }
-
-        .timeline-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 15px;
-        }
-
-        .timeline-date {
-            font-family: var(--font-sans);
-            font-weight: 700;
-            color: var(--accent-blue);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
-
-        .timeline-location { font-size: 0.9rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;}
-
-        .timeline-item h3 { font-size: 2rem; margin-bottom: 5px; }
-        .timeline-item h4 { font-size: 1.1rem; font-family: var(--font-sans); color: var(--text-dark); font-weight: 700; margin-bottom: 15px; }
-        .timeline-item p { color: var(--text-light); }
-
-        /* ==========================================================================
-           7. THE VAULT (PORTFOLIO GRID)
-           ========================================================================== */
-        .vault-section { background: var(--white); }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-
-        .project-card {
-            display: block;
-            text-decoration: none;
-            color: var(--text-dark);
-            group: hover;
-        }
-
-        .project-visual {
-            background: var(--bg-body);
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .project-visual::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border: 1px solid var(--accent-blue);
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: -1;
-        }
-
-        .project-card:hover .project-visual {
-            background: var(--accent-blue);
-            border-color: var(--accent-blue);
-            color: var(--white);
-            transform: translate(-5px, -5px);
-        }
-
-        .project-card:hover .project-visual::after {
-            opacity: 1;
-            transform: translate(10px, 10px);
-        }
-
-        .project-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
-        .project-card p { font-family: var(--font-sans); color: var(--text-light); font-size: 1rem; }
-        .card-link-text { 
-            display: inline-block; 
-            margin-top: 15px; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            font-size: 0.85rem; 
-            letter-spacing: 1px; 
-            color: var(--accent-blue); 
-        }
-
-        /* ==========================================================================
-           8. CONTACT SECTION
-           ========================================================================== */
-        .contact-section { background: var(--bg-body); }
-
-        .contact-actions {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        /* ==========================================================================
-           9. FOOTER
-           ========================================================================== */
-        footer {
-            background: var(--text-dark);
-            color: var(--white);
-            padding: 100px 20px 40px;
-        }
-
-        .footer-grid {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 60px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 60px;
-            margin-bottom: 40px;
-        }
-
-        .footer-brand {
-            font-family: var(--font-display);
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-        
-        .footer-brand span { color: var(--accent-blue); }
-        .footer-bio { color: #94a3b8; font-size: 1.1rem; max-width: 400px; }
-
-        .footer-heading {
-            font-family: var(--font-sans);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
-            font-size: 0.9rem;
-            color: var(--accent-blue);
-        }
-
-        .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 15px; }
-        .footer-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--accent-blue); }
-
-        .footer-copyright { text-align: center; color: #64748b; font-size: 0.9rem; }
-
-        /* ==========================================================================
-           10. RESPONSIVE DESIGN
-           ========================================================================== */
-        @media (max-width: 900px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .about-image-wrapper { max-width: 100%; }
-            .footer-grid { grid-template-columns: 1fr; gap: 40px;}
-            .timeline-meta { flex-direction: column; align-items: flex-start; gap: 5px;}
-        }
-
-        @media (max-width: 600px) {
-            :root { --section-padding: 80px 20px; }
-            .hero-title { font-size: 3.5rem; }
-            .top-nav { padding: 15px 20px; }
-            .section-title { font-size: 2.5rem; }
-            .contact-actions { gap: 20px; flex-direction: column; }
-        }
-    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Dancing+Script:wght@600;700&family=Gochi+Hand&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css?v=57">
 </head>
-<body>
 
-    <header class="top-nav" id="nav">
-        <a href="#home" class="nav-brand">Isabel<span>.</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- HEADER NAVIGATION -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#home" class="brand" data-page="home" aria-label="Isabel Ballard Home">
+                <span class="brand-mark" aria-hidden="true">IB</span>
+                <span class="brand-name">Isabel Ballard</span>
+            </a>
+
+            <nav class="desktop-nav page-tabs" aria-label="Primary Navigation">
+                <a href="#home" class="nav-item active" data-page="home" aria-current="page">Home</a>
+                <a href="#portfolio" class="nav-item" data-page="portfolio">Portfolio</a>
+                <a href="#banners" class="nav-item" data-page="banners">Bel's Banners</a>
+                <a href="#abilities" class="nav-item" data-page="abilities">Abilities Workshop</a>
+                <a href="#theta" class="nav-item" data-page="theta">Theta Alpha</a>
+                <a href="#contact" class="nav-cta" data-scroll-target="contact">Contact</a>
+            </nav>
+
+            <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mobileDrawer">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+        </div>
     </header>
 
-    <nav class="nav-overlay" id="navOverlay">
-        <a href="#home" class="nav-link">Home</a>
-        <a href="#about" class="nav-link">The Strategist</a>
-        <a href="#experience" class="nav-link">The Journey</a>
-        <a href="#work" class="nav-link">The Vault</a>
-        <a href="#contact" class="nav-link">Connect</a>
-    </nav>
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <a href="#home" class="mobile-link active" data-page="home" aria-current="page">Home</a>
+            <a href="#portfolio" class="mobile-link" data-page="portfolio">Portfolio</a>
+            <a href="#banners" class="mobile-link" data-page="banners">Bel's Banners</a>
+            <a href="#abilities" class="mobile-link" data-page="abilities">Abilities Workshop</a>
+            <a href="#theta" class="mobile-link" data-page="theta">Theta Alpha</a>
+            <a href="#contact" class="mobile-link mobile-cta" data-scroll-target="contact">Contact</a>
+        </nav>
+    </div>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <span class="hero-pretitle">AD/PR Major @ UCF</span>
-            <h1 class="hero-title">Shaping <br><i>Perspectives</i></h1>
-            <p class="hero-desc">I craft vibrant, data-driven narratives and creative campaigns that capture attention, shape perception, and refuse to let go.</p>
-            <a href="#work" class="btn-editorial">Explore My Portfolio</a>
-        </div>
-        
-        <div class="marquee-container">
-            <div class="marquee-text">
-                PUBLIC RELATIONS <span>✦</span> BRAND STRATEGY <span>✦</span> MEDIA RELATIONS <span>✦</span> CREATIVE COPYWRITING <span>✦</span> CAMPAIGN EXECUTION <span>✦</span> PUBLIC RELATIONS <span>✦</span> BRAND STRATEGY <span>✦</span> MEDIA RELATIONS <span>✦</span> CREATIVE COPYWRITING <span>✦</span> CAMPAIGN EXECUTION <span>✦</span>
-            </div>
-        </div>
-    </section>
+    <main id="main">
+        <!-- =================================================================
+             PAGE 1: HOME (SPLIT HERO + SIMPLIFIED OVERVIEW & RESUME)
+             ================================================================= -->
+        <div class="page-view" id="page-home" data-page-view="home">
+            <!-- HERO: TEXT LEFT, CUTOUT PORTRAIT RIGHT -->
+            <section class="hero hero-split-section" id="top" aria-label="Introduction">
+                <div class="container hero-split-grid">
+                    <div class="hero-split-copy">
+                        <p class="hero-split-eyebrow">University of Central Florida &bull; Class of 2028</p>
+                        <h1 class="hero-split-title">
+                            <span class="hero-hi-small">Hi, I&rsquo;m</span>
+                            <span class="hero-name-script">Isabel Ballard.</span>
+                        </h1>
+                        <p class="hero-degree">
+                            B.A. Advertising / Public Relations<br>
+                            <span>Minor in Digital Arts &amp; Emerging Experiences</span>
+                        </p>
 
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-subtitle">The Strategist</h2>
-                <h3 class="section-title">Beyond the Brief.</h3>
-            </div>
-            
-            <div class="about-grid">
-                <div class="about-image-wrapper">
-                    <div class="about-image-container">
-                        <img src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775751604/IMG_8546_an0jmp.jpg" alt="Isabel Ballard" loading="lazy">
+                        <ul class="hero-roles-list" aria-label="Current Roles">
+                            <li><strong>Marketing &amp; Social Media Intern</strong> &mdash; Abilities Workshop</li>
+                            <li><strong>Treasurer &amp; Merch</strong> &mdash; Theta Alpha Delta</li>
+                            <li><strong>Founder</strong> &mdash; Bel&rsquo;s Banners</li>
+                            <li><strong>Mail Office Assistant</strong> &mdash; UCF Mail Services</li>
+                        </ul>
+
+                        <div class="hero-actions">
+                            <a href="#portfolio" class="btn btn-hero-accent" data-page="portfolio">View Portfolio</a>
+                            <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-hero-outline">Download Resume</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-split-visual">
+                        <div class="portrait-popup-stage hero-portrait-right">
+                            <div class="popup-backdrop-shape" aria-hidden="true"></div>
+                            <span class="popup-sparkle popup-sparkle-1" aria-hidden="true">&#10022;</span>
+                            <span class="popup-sparkle popup-sparkle-2" aria-hidden="true">&#10022;</span>
+                            <div class="popup-cutout-wrap">
+                                <img src="assets/headshot-cutout-top.png?v=2"
+                                    alt="Portrait of Isabel Ballard smiling in a Theta Alpha t-shirt" width="407"
+                                    height="568" class="popup-cutout-img">
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="about-text">
-                    <h3>Hi, I'm the missing piece to your communications puzzle.</h3>
-                    <p>As an Advertising and Public Relations major at the University of Central Florida, I've spent my academic career mastering the art of the strategic pivot. I don't just write press releases; I architect stories.</p>
-                    <p>My approach bridges the gap between analytical rigor and vibrant, out-of-the-box creativity. Whether it's organizing community engagement, delivering prompt customer service, or executing a fully-fledged social media strategy, I build narratives that genuinely resonate.</p>
-                    
-                    <div class="skills-container">
-                        <ul class="skills-list">
-                            <li>Event Planning</li>
-                            <li>Timeline Development</li>
-                            <li>Customer Relations</li>
-                            <li>Public Speaking</li>
-                            <li>Campaign Execution</li>
+            <!-- AT-A-GLANCE STRIP -->
+            <section class="home-stats-band" aria-label="Quick Stats">
+                <div class="container">
+                    <div class="impact-strip reveal visible">
+                        <div class="impact-item">
+                            <span class="impact-number">3.64</span>
+                            <span class="impact-label">Cumulative GPA<br><small>Honor Roll &amp; Dean&rsquo;s
+                                    List</small></span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-number">~70</span>
+                            <span class="impact-label">Chapter Members<br><small>Theta Alpha Treasurer</small></span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-number">2 Decks</span>
+                            <span class="impact-label">Flagship Campaigns<br><small>Oviedo &amp; Porsche</small></span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-number">12,000+</span>
+                            <span class="impact-label">Residents Served<br><small>UCF Mail Services</small></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HONORS & EDUCATION (DOMINANT: ESPRESSO #4A2B1D, SECONDARY: CREAM #F6F1EA) -->
+            <section class="section section-espresso" id="achievements">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="section-kicker">01 / Academics</span>
+                        <h2 class="section-title">Honors &amp; <em>Education</em></h2>
+                    </div>
+
+                    <div class="achievements-grid">
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">Fall 2025</span>
+                                <span class="badge">Highest Honor</span>
+                            </div>
+                            <h3>President's Honor Roll</h3>
+                            <p class="card-org">University of Central Florida</p>
+                        </article>
+
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">Spring 2025 &amp; 2026</span>
+                                <span class="badge">Academic</span>
+                            </div>
+                            <h3>UCF Dean's List</h3>
+                            <p class="card-org">Nicholson School of Communication</p>
+                        </article>
+
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">2023 &amp; 2024</span>
+                                <span class="badge">National</span>
+                            </div>
+                            <h3>AP National Scholar</h3>
+                            <p class="card-org">The College Board</p>
+                        </article>
+                    </div>
+
+                    <div class="edu-panel edu-panel-full reveal">
+                        <span class="mono-tag">Coursework</span>
+                        <h3>University of Central Florida</h3>
+                        <p class="edu-sub">B.A. Advertising / PR &bull; Digital Arts Minor &bull; Expected Spring 2028
+                        </p>
+                        <ul class="pill-list" aria-label="Relevant Coursework">
+                            <li>Advertising Copywriting</li>
+                            <li>Writing for Public Relations</li>
+                            <li>Principles of Advertisement</li>
+                            <li>Social Media as Mass Communication</li>
+                            <li>Mass Communication Law</li>
+                            <li>Visual Communication</li>
+                            <li>Oral Communication</li>
                         </ul>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <section id="experience" class="experience-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-subtitle">The Journey</h2>
-                <h3 class="section-title">Professional Record.</h3>
-            </div>
-
-            <div class="resume-display-box">
-                <div class="resume-img-wrapper">
-                    <img src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775752017/Isabel_Resume_NEW-1_hnnozm.png" alt="Isabel Ballard Resume Preview" loading="lazy">
-                </div>
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775750920/Isabel_Resume_NEW_aff02g.pdf" target="_blank" rel="noopener noreferrer" class="btn-editorial">Download Full PDF</a>
-            </div>
-
-            <div class="timeline-grid">
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">August 2025 - Present</span>
-                        <span class="timeline-location">Orlando, FL</span>
+            <!-- WORK EXPERIENCE (DOMINANT: CREAM #F6F1EA, SECONDARY: ESPRESSO #4A2B1D) -->
+            <section class="section section-cream" id="homeExperience">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="section-kicker">02 / Experience</span>
+                        <h2 class="section-title">Work <em>Experience</em></h2>
                     </div>
-                    <h3>Mail Office Assistant</h3>
-                    <h4>UCF Mail Services</h4>
-                    <p>Manage the sorting and distribution of high-volume packages for 12,000+ campus residents. Track deliveries and maintain logistical records using WTS package management software while resolving daily inquiries to deliver high-quality customer service.</p>
-                </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">April 2024 - Present</span>
-                        <span class="timeline-location">Tampa, FL</span>
+                    <div class="experience-layout">
+                        <div class="timeline">
+                            <article class="timeline-card reveal">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h3>Mail Office Assistant</h3>
+                                        <p class="timeline-org">UCF Mail Services &bull; Orlando, FL</p>
+                                    </div>
+                                    <span class="mono-tag">Aug 2025 &ndash; Present</span>
+                                </div>
+                                <ul>
+                                    <li>Sort and distribute high-volume packages for <strong>12,000+ residents</strong>
+                                        across campus locations.</li>
+                                    <li>Track deliveries accurately using <strong>WTS package management
+                                            software</strong>.</li>
+                                    <li>Support students and staff daily with clear, dependable service.</li>
+                                </ul>
+                            </article>
+
+                            <article class="timeline-card reveal">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h3>Front of House Employee</h3>
+                                        <p class="timeline-org">Tijuana Flats</p>
+                                    </div>
+                                    <span class="mono-tag">Apr 2024 &ndash; Present</span>
+                                </div>
+                                <ul>
+                                    <li>Deliver prompt hospitality and accurate orders in a fast-paced setting.</li>
+                                    <li>Maintain clean brand presentation and front-of-house organization.</li>
+                                    <li>Resolve guest concerns calmly in real time.</li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <aside class="capabilities-box reveal" aria-label="Core Skills">
+                            <span class="mono-tag">Core Skills</span>
+                            <h3>How I Deliver</h3>
+                            <div class="cap-list">
+                                <div class="cap-item">
+                                    <strong>Content &amp; Email Marketing</strong>
+                                    <span>Calendars, newsletters &amp; Canva graphics</span>
+                                </div>
+                                <div class="cap-item">
+                                    <strong>Outreach &amp; Events</strong>
+                                    <span>Research &amp; community promotion</span>
+                                </div>
+                                <div class="cap-item">
+                                    <strong>Chapter Finance</strong>
+                                    <span>Budgets &amp; dues for ~70 members</span>
+                                </div>
+                                <div class="cap-item">
+                                    <strong>Customer Support</strong>
+                                    <span>Campus logistics &amp; hospitality</span>
+                                </div>
+                                <div class="cap-item">
+                                    <strong>Campaign Strategy</strong>
+                                    <span>Personas, copywriting &amp; metrics</span>
+                                </div>
+                            </div>
+                        </aside>
                     </div>
-                    <h3>Front of House Employee</h3>
-                    <h4>Tijuana Flats</h4>
-                    <p>Deliver prompt, engaging customer service in a high-volume restaurant environment, assisting guests with menu inquiries and order processing. Maintain strict organization and cleanliness standards across all dining areas and resolve customer complaints effectively.</p>
                 </div>
+            </section>
 
-                <div class="timeline-item">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">March 2022 - May 2024</span>
-                        <span class="timeline-location">Tampa, FL</span>
+            <!-- RESUME SECTION (DOMINANT: SOFT BLUE #E3EEF3, SECONDARY: DEEP BLUE #2B6277) -->
+            <section class="section section-softblue" id="resume">
+                <div class="container resume-grid reveal">
+                    <div class="resume-copy">
+                        <span class="section-kicker">03 / Resume</span>
+                        <h2 class="section-title">Full <em>Resume</em></h2>
+                        <p>
+                            One-page overview covering Abilities Workshop, Theta Alpha, UCF Mail Services, and academic
+                            honors.
+                        </p>
+                        <div class="resume-actions">
+                            <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary">Download PDF</a>
+                            <button type="button" class="btn btn-secondary" id="openResumeBtn">Expand Preview</button>
+                        </div>
                     </div>
-                    <h3>Co-Teacher</h3>
-                    <h4>Grace Family Church</h4>
-                    <p>Collaborated with a team of five teachers to deliver structured weekly lessons to a group of 75+ children. Facilitated seamless transitions between learning stations, guided students through small-group discussions, and developed engaging lesson plans.</p>
+
+                    <div class="resume-preview-card">
+                        <button type="button" class="resume-thumb-btn" id="resumeThumbBtn"
+                            aria-label="Open full-size resume preview">
+                            <img src="assets/resume-preview.png" alt="Preview of Isabel Ballard's one-page resume"
+                                width="1236" height="1600" loading="lazy">
+                            <span class="resume-zoom-pill">Click to Enlarge</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             PAGE 2: PORTFOLIO & CAMPAIGNS
+             ================================================================= -->
+        <div class="page-view hidden" id="page-portfolio" data-page-view="portfolio">
+            <section class="subpage-banner">
+                <div class="container">
+                    <span class="section-kicker light">Portfolio</span>
+                    <h1 class="subpage-title">Campaigns &amp; <em>Work</em></h1>
+                    <p class="subpage-lead">
+                        Hover a folder to pull out the page, or click to open the full PDF.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section section-cream" id="work">
+                <div class="container">
+                    <!-- FILTER BUTTONS -->
+                    <div class="filter-bar reveal" role="group" aria-label="Filter portfolio deliverables">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All
+                            (6)</button>
+                        <button type="button" class="filter-btn" data-filter="campaigns" aria-pressed="false">Campaigns
+                            (2)</button>
+                        <button type="button" class="filter-btn" data-filter="media-relations"
+                            aria-pressed="false">Media Relations (2)</button>
+                        <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Analysis
+                            (1)</button>
+                        <button type="button" class="filter-btn" data-filter="editorial" aria-pressed="false">Executive
+                            Bio (1)</button>
+                    </div>
+
+                    <!-- STRAIGHT PEEKING FILE FOLDERS -->
+                    <div class="folders-showcase" id="workGrid">
+                        <div class="folders-grid folders-grid-featured">
+                            <!-- Folder 1: Oviedo Woman's Club (Landscape 900x506) -->
+                            <article
+                                class="work-card folder-card folder-card-featured folder-card-landscape folder-tan reveal"
+                                data-category="campaigns">
+                                <a href="assets/docs/oviedo-womans-club-campaign.pdf" target="_blank"
+                                    rel="noopener noreferrer" class="folder-doc-link"
+                                    aria-label="Open full 76-page PDF: Oviedo Woman's Club Social Media Campaign">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/oviedo-womans-club-campaign.jpg"
+                                            alt="Cover page of Oviedo Woman's Club 76-page Social Media Campaign"
+                                            width="900" height="506" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Campaign &bull; 76 Pages</span>
+                                    <h2>Oviedo Woman's Club</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="owc">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="38" height="38" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M20 20c-5-7-14-8-14-1 0 6 8 5 14 1Zm0 0c5-7 14-8 14-1 0 6-8 5-14 1Zm0 0-5 11m5-11 5 11"
+                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </article>
+
+                            <!-- Folder 2: Porsche x Barbie (Portrait 695x900) -->
+                            <article
+                                class="work-card folder-card folder-card-featured folder-card-portrait folder-tan reveal"
+                                data-category="campaigns">
+                                <a href="assets/docs/porsche-barbie-campaign.pdf" target="_blank"
+                                    rel="noopener noreferrer" class="folder-doc-link"
+                                    aria-label="Open full 26-page PDF: Porsche x Barbie Dream Drivers Campaign">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/porsche-barbie-campaign.jpg"
+                                            alt="Cover page of Porsche x Barbie Dream Drivers Advertising Copywriting Booklet"
+                                            width="695" height="900" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Campaign &bull; 26 Pages</span>
+                                    <h2>Porsche &times; Barbie</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="porsche">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="38" height="38" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <path d="M14 25V13a6 6 0 0 1 12 0v14a4 4 0 0 1-8 0V15a2 2 0 0 1 4 0v10"
+                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="folders-grid folders-grid-docs">
+                            <!-- Folder 3: Falcon's Lair x Bear Grylls -->
+                            <article class="work-card folder-card folder-card-doc folder-blue reveal"
+                                data-category="media-relations">
+                                <a href="assets/docs/falcons-lair-news-release.pdf" target="_blank"
+                                    rel="noopener noreferrer" class="folder-doc-link"
+                                    aria-label="Open full PDF: Falcon's Lair x Bear Grylls News Release">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/falcons-lair-news-release.jpg"
+                                            alt="Written news release for Falcon's Lair outdoor event with Bear Grylls"
+                                            width="695" height="900" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Press Release</span>
+                                    <h2>Falcon's Lair &times; Bear Grylls</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="release">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <path d="M20 7v20m-5-11c0-3 2-5 5-5s5 2 5 5c0 4-5 7-5 7s-5-3-5-7Z"
+                                            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </article>
+
+                            <!-- Folder 4: Ray-Ban x Meta AI Glasses -->
+                            <article class="work-card folder-card folder-card-doc folder-blue reveal"
+                                data-category="media-relations">
+                                <a href="assets/docs/rayban-meta-pitch-prep.pdf" target="_blank"
+                                    rel="noopener noreferrer" class="folder-doc-link"
+                                    aria-label="Open full PDF: Ray-Ban x Meta AI Glasses Media Pitch">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/rayban-meta-pitch-prep.jpg"
+                                            alt="Written pitch plan for Ray-Ban Meta AI Glasses to Bloomberg"
+                                            width="695" height="900" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Media Pitch</span>
+                                    <h2>Ray-Ban &times; Meta Glasses</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="pitch">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <circle cx="18" cy="18" r="8" stroke="currentColor" stroke-width="1.6" />
+                                        <path d="M24 24l8 8" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </article>
+
+                            <!-- Folder 5: Orlando Sentinel News Audit -->
+                            <article class="work-card folder-card folder-card-doc folder-blue reveal"
+                                data-category="strategy">
+                                <a href="assets/docs/news-value-analysis.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="folder-doc-link"
+                                    aria-label="Open full PDF: Orlando Sentinel News Value Analysis">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/news-value-analysis.jpg"
+                                            alt="Written news value analysis of Orlando Sentinel Lake Nona Art Festival coverage"
+                                            width="695" height="900" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Media Analysis</span>
+                                    <h2>Orlando Sentinel Audit</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="newsvalue">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <rect x="9" y="10" width="22" height="20" rx="3" stroke="currentColor"
+                                            stroke-width="1.6" />
+                                        <path d="M14 17h12M14 22h8" stroke="currentColor" stroke-width="1.6"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </article>
+
+                            <!-- Folder 6: Captain Aaron Lewis Profile -->
+                            <article class="work-card folder-card folder-card-doc folder-blue reveal"
+                                data-category="editorial">
+                                <a href="assets/docs/aaron-lewis-profile.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="folder-doc-link"
+                                    aria-label="Open full PDF: Captain Aaron Lewis Executive Bio">
+                                    <div class="folder-doc-paper">
+                                        <img src="assets/docs/previews/aaron-lewis-profile.jpg"
+                                            alt="Written executive biography profile for Captain Aaron Lewis"
+                                            width="695" height="900" loading="lazy">
+                                    </div>
+                                </a>
+                                <div class="folder-pocket">
+                                    <span class="folder-tab">Executive Bio</span>
+                                    <h2>Captain Aaron Lewis</h2>
+                                    <div class="folder-actions">
+                                        <button type="button" class="folder-brief-btn" data-brief="profile">Quick
+                                            Brief</button>
+                                    </div>
+                                    <svg class="folder-doodle" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                                        aria-hidden="true">
+                                        <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.6" />
+                                        <path d="M16 20l3 3 6-6" stroke="currentColor" stroke-width="1.6"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             PAGE 3: BEL'S BANNERS
+             ================================================================= -->
+        <div class="page-view hidden" id="page-banners" data-page-view="banners">
+            <section class="section" id="banners">
+                <div class="container">
+                    <div class="section-head banners-head reveal">
+                        <span class="section-kicker banners-kicker-passion">The Passion Project</span>
+                        <div class="banners-title-row">
+                            <h1 class="section-title">Bel's Banners</h1>
+
+                            <div class="title-stickers" aria-hidden="true">
+                                <span class="cute-graphic sticker-bow">
+                                    <!-- Classic line-work ribbon bow modeled directly after Bel's Banners logo -->
+                                    <svg width="112" height="76" viewBox="0 0 180 120" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Center rounded knot -->
+                                        <path
+                                            d="M84 37 C87 34.5, 93 34.5, 96 37 C98.5 41, 98.5 47, 96 50.5 C93 53, 87 53, 84 50.5 C81.5 47, 81.5 41, 84 37 Z"
+                                            stroke="#FFFDF9" stroke-width="3.2" stroke-linejoin="round" />
+                                        <!-- Left wide loop (outer front ribbon + recessed back ribbon fold) -->
+                                        <path d="M83 41 C63 20, 21 14, 17 34 C14 52, 47 56, 83 47" stroke="#FFFDF9"
+                                            stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M82 43.5 C61 31, 31 26, 18.5 34.5 C26 45, 55 48.5, 82 46"
+                                            stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <!-- Right wide loop (outer front ribbon + recessed back ribbon fold) -->
+                                        <path d="M97 41 C117 18, 159 14, 163 34 C166 52, 133 56, 97 47" stroke="#FFFDF9"
+                                            stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M98 43.5 C119 30, 149 25.5, 161.5 34.5 C154 45, 125 48.5, 98 46"
+                                            stroke="#FFFDF9" stroke-width="2.3" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <!-- Left flowing open S-curve ribbon tail -->
+                                        <path d="M85 52 C68 72, 46 93, 12 100 C43 102, 70 81, 89 53" stroke="#FFFDF9"
+                                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                        <!-- Right flowing open S-curve ribbon tail -->
+                                        <path
+                                            d="M95 52 C104 68, 118 76, 132 79 C145 82, 154 96, 168 101 C146 105, 132 88, 118 83 C106 78, 97 68, 91 53"
+                                            stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="banners-about-note reveal">
+                        <span class="mono-tag">About the Shop</span>
+                        <p>
+                            Custom hand-painted paper banners made for birthdays, graduations, sorority events, and
+                            celebrations in Orlando&mdash;designed to make your space feel personal.
+                        </p>
+                    </div>
+
+                    <div class="ig-stage reveal">
+                        <div class="ig-corner-sticker cute-graphic corner-brush" aria-hidden="true">
+                            <!-- Layered Sculpted Artist Paintbrush & Painted Ribbon Graphic -->
+                            <svg width="124" height="116" viewBox="0 0 156 146" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="paintSwatchCream" x1="16" y1="112" x2="122" y2="108"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#D6E7F0" />
+                                        <stop offset="48%" stop-color="#FBEFA8" />
+                                        <stop offset="100%" stop-color="#E4D7C5" />
+                                    </linearGradient>
+                                    <linearGradient id="brushWoodRich" x1="128" y1="14" x2="68" y2="74"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#9A6842" />
+                                        <stop offset="35%" stop-color="#E5C8A8" />
+                                        <stop offset="72%" stop-color="#B9875D" />
+                                        <stop offset="100%" stop-color="#75492B" />
+                                    </linearGradient>
+                                    <linearGradient id="brushFerruleRich" x1="52" y1="68" x2="76" y2="92"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="35%" stop-color="#D6E7F0" />
+                                        <stop offset="70%" stop-color="#9EB4C2" />
+                                        <stop offset="100%" stop-color="#6A7C88" />
+                                    </linearGradient>
+                                    <linearGradient id="brushBristlesRich" x1="20" y1="108" x2="62" y2="78"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="28%" stop-color="#D6E7F0" />
+                                        <stop offset="68%" stop-color="#A8C4D6" />
+                                        <stop offset="100%" stop-color="#6F4528" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Expressive layered paint stroke underneath -->
+                                <path d="M16 112 C34 134, 68 134, 92 114 C104 104, 118 104, 130 112" stroke="#3B2115"
+                                    stroke-width="14" stroke-linecap="round" opacity="0.14" />
+                                <path d="M16 110 C34 132, 68 132, 92 112 C104 102, 118 102, 130 110" stroke="#FFFDF9"
+                                    stroke-width="14" stroke-linecap="round" />
+                                <path d="M18 110 C35 130, 68 130, 91 111 C103 101, 117 101, 128 109"
+                                    stroke="url(#paintSwatchCream)" stroke-width="8.5" stroke-linecap="round" />
+                                <path d="M26 108 C42 122, 66 121, 86 108" stroke="#FFFDF9" stroke-width="2.4"
+                                    stroke-linecap="round" opacity="0.88" />
+                                <circle cx="136" cy="100" r="4.5" fill="#FBEFA8" stroke="#3B2115" stroke-width="1.6" />
+                                <circle cx="123" cy="122" r="3" fill="#D6E7F0" stroke="#3B2115" stroke-width="1.4" />
+                                <circle cx="141" cy="116" r="2" fill="#FFFDF9" stroke="#3B2115" stroke-width="1.1" />
+                                <!-- Soft cast shadow behind brush -->
+                                <path d="M34 108 C62 86, 108 42, 136 20" stroke="rgba(59,33,21,0.18)" stroke-width="15"
+                                    stroke-linecap="round" />
+                                <!-- Tapered Artist Paintbrush -->
+                                <g transform="rotate(-5 78 68)">
+                                    <!-- Sculpted wooden handle -->
+                                    <path
+                                        d="M66 64 C84 44, 108 20, 127 12 C135 9, 140 16, 135 24 C126 39, 102 60, 77 75 Z"
+                                        fill="url(#brushWoodRich)" stroke="#3B2115" stroke-width="2.2"
+                                        stroke-linejoin="round" />
+                                    <!-- Wood grain + upper rim gloss highlight -->
+                                    <path d="M75 63 C93 45, 113 27, 128 18" stroke="#FFFDF9" stroke-width="2.2"
+                                        stroke-linecap="round" opacity="0.82" />
+                                    <path d="M84 65 C101 50, 116 36, 129 25" stroke="#563E31" stroke-width="1.2"
+                                        stroke-linecap="round" opacity="0.45" />
+                                    <!-- Stepped crimped metal ferrule -->
+                                    <path d="M52 77 L66 63 L78 75 L64 89 Z" fill="url(#brushFerruleRich)"
+                                        stroke="#3B2115" stroke-width="2.2" stroke-linejoin="round" />
+                                    <path d="M57 72 L69 84" stroke="#3B2115" stroke-width="1.5" opacity="0.6" />
+                                    <path d="M62 67 L74 79" stroke="#3B2115" stroke-width="1.5" opacity="0.55" />
+                                    <path d="M59 69 L72 82" stroke="#FFFDF9" stroke-width="1.8" opacity="0.92" />
+                                    <!-- Sculpted dipped bristle tuft -->
+                                    <path d="M52 77 C37 78, 25 91, 20 109 C39 106, 56 99, 64 89 Z"
+                                        fill="url(#brushBristlesRich)" stroke="#3B2115" stroke-width="2.2"
+                                        stroke-linejoin="round" />
+                                    <!-- Loaded pastel blue paint tip & bristle depth grooves -->
+                                    <path
+                                        d="M35 88 C28 93, 24 100, 21 108 C29 107, 36 104, 42 99 C39 95, 37 91, 35 88 Z"
+                                        fill="#D6E7F0" stroke="#3B2115" stroke-width="1.5" stroke-linejoin="round" />
+                                    <path d="M53 81 C44 85, 38 91, 31 100" stroke="#3B2115" stroke-width="1.25"
+                                        stroke-linecap="round" opacity="0.5" />
+                                    <path d="M58 84 C50 88, 44 94, 38 101" stroke="#3B2115" stroke-width="1.25"
+                                        stroke-linecap="round" opacity="0.45" />
+                                    <path d="M33 91 C28 95, 25 100, 23 105" stroke="#FFFDF9" stroke-width="2"
+                                        stroke-linecap="round" opacity="0.9" />
+                                </g>
+                                <!-- Accent sparkle star -->
+                                <path d="M46 24 L49 33 L58 36 L49 39 L46 48 L43 39 L34 36 L43 33 Z" fill="#FBEFA8"
+                                    stroke="#3B2115" stroke-width="1.5" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <div class="ig-corner-sticker cute-graphic corner-bow-star" aria-hidden="true">
+                            <!-- Layered Satin Ribbon Bow Graphic Modeled After Bel's Banners Logo -->
+                            <svg width="114" height="90" viewBox="0 0 180 132" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="ribbonLoopL" x1="20" y1="22" x2="84" y2="54"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="52%" stop-color="#D6E7F0" />
+                                        <stop offset="100%" stop-color="#A8C5D6" />
+                                    </linearGradient>
+                                    <linearGradient id="ribbonLoopR" x1="160" y1="22" x2="96" y2="54"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="52%" stop-color="#D6E7F0" />
+                                        <stop offset="100%" stop-color="#A8C5D6" />
+                                    </linearGradient>
+                                    <linearGradient id="ribbonTailsGrad" x1="90" y1="54" x2="90" y2="118"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#C89F74" />
+                                        <stop offset="35%" stop-color="#E4D7C5" />
+                                        <stop offset="72%" stop-color="#FBEFA8" />
+                                        <stop offset="100%" stop-color="#DFCA74" />
+                                    </linearGradient>
+                                    <linearGradient id="ribbonKnotGrad" x1="80" y1="36" x2="100" y2="56"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="50%" stop-color="#FBEFA8" />
+                                        <stop offset="100%" stop-color="#D4BD68" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Cast shadow beneath bow -->
+                                <path d="M84 54 C66 78, 42 100, 12 109 C44 111, 70 86, 89 56 Z"
+                                    fill="rgba(59,33,21,0.14)" />
+                                <path
+                                    d="M96 54 C108 74, 125 84, 144 92 C154 96, 160 105, 169 109 C145 113, 128 96, 114 88 Z"
+                                    fill="rgba(59,33,21,0.14)" />
+                                <!-- Flowing wide S-curve ribbon tails (behind knot) -->
+                                <path d="M84 52 C66 75, 42 97, 10 106 C42 108, 70 84, 89 54 Z"
+                                    fill="url(#ribbonTailsGrad)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <path d="M83 58 C65 80, 44 96, 20 104" stroke="#FFFDF9" stroke-width="2"
+                                    stroke-linecap="round" opacity="0.72" />
+                                <path
+                                    d="M96 52 C106 70, 121 79, 136 83 C149 86, 159 100, 172 106 C148 110, 133 93, 118 87 C106 82, 97 70, 91 54 Z"
+                                    fill="url(#ribbonTailsGrad)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <path d="M97 58 C108 74, 124 83, 144 90" stroke="#FFFDF9" stroke-width="2"
+                                    stroke-linecap="round" opacity="0.72" />
+                                <!-- Back recessed ribbon fold shadow inside each wide loop -->
+                                <path d="M82 46 C59 35, 31 31, 18 39 C26 52, 54 54, 82 48 Z" fill="#8EB0C4"
+                                    stroke="#3B2115" stroke-width="1.8" stroke-linejoin="round" />
+                                <path d="M98 46 C121 35, 149 31, 162 39 C154 52, 126 54, 98 48 Z" fill="#8EB0C4"
+                                    stroke="#3B2115" stroke-width="1.8" stroke-linejoin="round" />
+                                <!-- Sculpted front left loop -->
+                                <path d="M83 41 C63 18, 19 13, 15 35 C12 53, 47 57, 83 47 C62 42, 34 38, 20 33"
+                                    fill="url(#ribbonLoopL)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <path d="M77 42 C58 29, 34 25, 22 30" stroke="#FFFDF9" stroke-width="2.4"
+                                    stroke-linecap="round" opacity="0.92" />
+                                <path d="M79 45 C65 44, 52 44, 41 42" stroke="#3B2115" stroke-width="1.4"
+                                    stroke-linecap="round" opacity="0.45" />
+                                <!-- Sculpted front right loop -->
+                                <path d="M97 41 C117 18, 161 13, 165 35 C168 53, 133 57, 97 47 C118 42, 146 38, 160 33"
+                                    fill="url(#ribbonLoopR)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <path d="M103 42 C122 29, 146 25, 158 30" stroke="#FFFDF9" stroke-width="2.4"
+                                    stroke-linecap="round" opacity="0.92" />
+                                <path d="M101 45 C115 44, 128 44, 139 42" stroke="#3B2115" stroke-width="1.4"
+                                    stroke-linecap="round" opacity="0.45" />
+                                <!-- Sculpted rounded center ribbon knot -->
+                                <path
+                                    d="M82 37 C86 33.5, 94 33.5, 98 37 C101 41.5, 101 48, 98 52 C94 55, 86 55, 82 52 C79 48, 79 41.5, 82 37 Z"
+                                    fill="url(#ribbonKnotGrad)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <path d="M84 42 C87 44, 93 44, 96 42" stroke="#3B2115" stroke-width="1.4"
+                                    stroke-linecap="round" opacity="0.48" />
+                                <path d="M85 38 C88 37, 92 37, 95 38" stroke="#FFFDF9" stroke-width="2"
+                                    stroke-linecap="round" opacity="0.88" />
+                                <!-- Tiny crisp accent sparkle & pearl -->
+                                <path d="M148 14 L150 20 L156 22 L150 24 L148 30 L146 24 L140 22 L146 20 Z"
+                                    fill="#FBEFA8" stroke="#3B2115" stroke-width="1.3" stroke-linejoin="round" />
+                                <circle cx="28" cy="14" r="2.8" fill="#FFFDF9" stroke="#3B2115" stroke-width="1.2" />
+                            </svg>
+                        </div>
+
+                        <div class="ig-corner-sticker cute-graphic corner-star-cluster" aria-hidden="true">
+                            <!-- Sculpted Metallic & Pastel Split-Faceted Star Cluster -->
+                            <svg width="96" height="88" viewBox="0 0 120 112" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="starGoldBright" x1="16" y1="10" x2="66" y2="70"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="55%" stop-color="#FBEFA8" />
+                                        <stop offset="100%" stop-color="#DFC76E" />
+                                    </linearGradient>
+                                    <linearGradient id="starBlueFacet" x1="66" y1="42" x2="106" y2="86"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF9" />
+                                        <stop offset="55%" stop-color="#D6E7F0" />
+                                        <stop offset="100%" stop-color="#9BBBD0" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Primary faceted 4-point gold star -->
+                                <path
+                                    d="M42 10 C45 32, 51 38, 72 41 C51 44, 45 50, 42 72 C39 50, 33 44, 12 41 C33 38, 39 32, 42 10 Z"
+                                    fill="url(#starGoldBright)" stroke="#3B2115" stroke-width="2.2"
+                                    stroke-linejoin="round" />
+                                <!-- Shaded bottom-right facet for 3D sculptural depth -->
+                                <path d="M42 10 L42 41 L72 41 C51 44, 45 50, 42 72 Z" fill="rgba(111,69,40,0.12)" />
+                                <path d="M42 10 L42 72 M12 41 L72 41" stroke="#3B2115" stroke-width="1.2"
+                                    opacity="0.34" />
+                                <path d="M42 17 L42 36 M22 41 L37 41" stroke="#FFFDF9" stroke-width="2.2"
+                                    stroke-linecap="round" opacity="0.92" />
+                                <!-- Secondary faceted pastel-blue star -->
+                                <path
+                                    d="M84 44 C86 58, 90 62, 106 64 C90 66, 86 70, 84 86 C82 70, 78 66, 62 64 C78 62, 82 58, 84 44 Z"
+                                    fill="url(#starBlueFacet)" stroke="#3B2115" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M84 44 L84 64 L106 64 C90 66, 86 70, 84 86 Z" fill="rgba(59,33,21,0.1)" />
+                                <path d="M84 44 L84 86 M62 64 L106 64" stroke="#3B2115" stroke-width="1"
+                                    opacity="0.28" />
+                                <path d="M84 50 L84 60" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"
+                                    opacity="0.9" />
+                                <!-- Warm tan accent mini star -->
+                                <path d="M36 74 L39 81 L46 84 L39 87 L36 94 L33 87 L26 84 L33 81 Z" fill="#E4D7C5"
+                                    stroke="#3B2115" stroke-width="1.6" stroke-linejoin="round" />
+                                <!-- Floating champagne beads -->
+                                <circle cx="76" cy="22" r="3.4" fill="#FBEFA8" stroke="#3B2115" stroke-width="1.3" />
+                                <circle cx="20" cy="68" r="2.3" fill="#FFFDF9" stroke="#3B2115" stroke-width="1.1" />
+                            </svg>
+                        </div>
+
+                        <div class="ig-shell" aria-label="Bel's Banners Instagram Showcase">
+                            <div class="ig-topbar">
+                                <div class="ig-handle-wrap">
+                                    <span class="ig-lock-dot" aria-hidden="true"></span>
+                                    <strong id="igTopHandle">@bels_banners</strong>
+                                    <span class="ig-verified-pill">Business</span>
+                                </div>
+                                <span class="ig-sync-badge" id="igSyncBadge">Verified Profile &bull; Auto-Sync
+                                    Ready</span>
+                            </div>
+
+                            <div class="ig-profile-header">
+                                <div class="ig-avatar-ring">
+                                    <img src="assets/bels-banners-avatar.jpg" alt="Bel's Banners logo avatar"
+                                        id="igAvatar" width="150" height="150">
+                                </div>
+
+                                <div class="ig-profile-main">
+                                    <div class="ig-title-row">
+                                        <h2 id="igDisplayName">Bel's Banners</h2>
+                                        <div class="ig-header-actions">
+                                            <a href="https://www.instagram.com/bels_banners/" target="_blank"
+                                                rel="noopener noreferrer" class="ig-btn ig-btn-follow"
+                                                id="igFollowLink">Follow</a>
+                                            <a href="mailto:Ballard5isabel@gmail.com?subject=Custom%20Party%20Banner%20Inquiry%20-%20Bel's%20Banners"
+                                                class="ig-btn ig-btn-message">Order Banner</a>
+                                        </div>
+                                    </div>
+
+                                    <ul class="ig-stats-desktop" aria-label="Instagram profile statistics">
+                                        <li><strong id="igPostsCount">12</strong> posts</li>
+                                        <li><strong id="igFollowersCount">124</strong> followers</li>
+                                        <li><strong id="igFollowingCount">176</strong> following</li>
+                                    </ul>
+
+                                    <div class="ig-bio">
+                                        <span class="ig-category" id="igCategory">Custom Party &amp; Event
+                                            Banners</span>
+                                        <p id="igBioText">
+                                            Custom hand-painted paper party banners<br>
+                                            Orlando, FL &bull; DM @bels_banners or email to order
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <ul class="ig-stats-mobile" aria-label="Instagram profile statistics mobile">
+                                <li><strong id="igPostsCountMobile">12</strong><span>posts</span></li>
+                                <li><strong id="igFollowersCountMobile">124</strong><span>followers</span></li>
+                                <li><strong id="igFollowingCountMobile">176</strong><span>following</span></li>
+                            </ul>
+
+                            <div class="ig-highlights" id="igHighlights" role="group"
+                                aria-label="Filter banner categories">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+
+                            <div class="ig-tabs" role="tablist" aria-label="Bel's Banners profile views">
+                                <button type="button" class="ig-tab active" id="igTabPosts" data-ig-tab="posts"
+                                    role="tab" aria-selected="true" aria-controls="igPostsPanel">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" aria-hidden="true">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                    <span>Posts</span>
+                                </button>
+                                <button type="button" class="ig-tab" id="igTabOrdering" data-ig-tab="ordering"
+                                    role="tab" aria-selected="false" aria-controls="igOrderingPanel">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" aria-hidden="true">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                    </svg>
+                                    <span>How to Order</span>
+                                </button>
+                            </div>
+
+                            <div class="ig-sync-notice" id="igSyncNotice">
+                                <p>
+                                    <strong>Connected via Zapier &amp; Google Drive (124 followers).</strong>
+                                    Drop a photo into <code>Bels_Banners Portfolio</code> for a single post, or add a
+                                    subfolder named with your caption for a carousel.
+                                </p>
+                            </div>
+
+                            <div class="ig-panel" id="igPostsPanel" role="tabpanel" aria-labelledby="igTabPosts">
+                                <div class="ig-grid" id="igGrid">
+                                    <!-- Populated by script.js -->
+                                </div>
+                            </div>
+
+                            <div class="ig-panel hidden" id="igOrderingPanel" role="tabpanel"
+                                aria-labelledby="igTabOrdering">
+                                <div class="ig-order-guide hidden" id="igOrderGuide"></div>
+                                <div class="order-fallback" id="igOrderFallback">
+                                    <div class="ig-order-grid">
+                                        <div class="ig-order-step">
+                                            <span class="mono-tag">Step 01</span>
+                                            <h3>Share Your Idea</h3>
+                                            <p>Send your theme, colors, event date, and banner size via Instagram DM or
+                                                email.</p>
+                                        </div>
+                                        <div class="ig-order-step">
+                                            <span class="mono-tag">Step 02</span>
+                                            <h3>Hand-Painted Design</h3>
+                                            <p>Each banner is hand-lettered and illustrated on heavyweight paper.</p>
+                                        </div>
+                                        <div class="ig-order-step">
+                                            <span class="mono-tag">Step 03</span>
+                                            <h3>Hang &amp; Celebrate</h3>
+                                            <p>Lightweight rolls hang easily with tape or strips—ready for photos.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ig-order-cta">
+                                    <a href="mailto:Ballard5isabel@gmail.com?subject=Custom%20Party%20Banner%20Inquiry%20-%20Bel's%20Banners"
+                                        class="btn btn-primary">Request a Banner</a>
+                                    <a href="https://www.instagram.com/bels_banners/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-secondary">DM @bels_banners</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             PAGE 4: ABILITIES WORKSHOP
+             ================================================================= -->
+        <div class="page-view hidden" id="page-abilities" data-page-view="abilities">
+            <section class="subpage-banner">
+                <div class="container">
+                    <span class="section-kicker light">Internship</span>
+                    <h1 class="subpage-title">Abilities <em>Workshop</em></h1>
+                    <p class="subpage-lead">
+                        Marketing &amp; Social Media Intern &bull; Aug 2026 &ndash; Present
+                    </p>
+                </div>
+            </section>
+
+            <section class="section section-cream" id="experience">
+                <div class="container">
+                    <!-- Featured Internship Card (Dominant: Espresso, Secondary: Cream) -->
+                    <article class="featured-case reveal">
+                        <div class="featured-meta">
+                            <span class="badge badge-gold">Current Internship</span>
+                            <span class="mono-tag">Aug 2026 &ndash; Present</span>
+                        </div>
+                        <div class="featured-grid">
+                            <div class="featured-body">
+                                <h2>Marketing &amp; Social Media Intern</h2>
+                                <p class="featured-summary">
+                                    Managing content calendars, newsletters, website updates, community outreach, and
+                                    promotional graphics.
+                                </p>
+                                <div class="case-pillars">
+                                    <div class="pillar">
+                                        <strong>Social &amp; Email</strong>
+                                        <span>Content calendars, newsletters, and site updates.</span>
+                                    </div>
+                                    <div class="pillar">
+                                        <strong>Outreach &amp; Events</strong>
+                                        <span>Research, partnerships, and promotional graphics.</span>
+                                    </div>
+                                    <div class="pillar">
+                                        <strong>Analytics</strong>
+                                        <span>Tracking engagement from concept to launch.</span>
+                                    </div>
+                                </div>
+                                <div class="featured-actions">
+                                    <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-primary">Download Resume</a>
+                                    <button type="button" class="btn btn-secondary" data-page="portfolio">View
+                                        Portfolio</button>
+                                </div>
+                            </div>
+                            <div class="featured-highlights" aria-label="Internship Focus">
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Channels</span>
+                                    <strong>Social &amp; Email</strong>
+                                    <p>Calendars &amp; newsletters</p>
+                                </div>
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Design</span>
+                                    <strong>Event Graphics</strong>
+                                    <p>Spotlights &amp; print promos</p>
+                                </div>
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Reporting</span>
+                                    <strong>Analytics</strong>
+                                    <p>Engagement tracking</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- @BRIGHTFEATS PHONE & SOCIAL GRAPHICS (White panels on Cream, Blue accents) -->
+                    <div class="abilities-showcase reveal">
+                        <div class="abilities-showcase-grid">
+                            <div class="phone-showcase-card">
+                                <div class="showcase-card-head">
+                                    <span class="badge">Instagram</span>
+                                    <span class="mono-tag">@brightfeats</span>
+                                </div>
+                                <div class="phone-device"
+                                    aria-label="Phone frame displaying the @brightfeats Instagram account">
+                                    <div class="phone-notch" aria-hidden="true">
+                                        <span class="phone-speaker"></span>
+                                        <span class="phone-camera"></span>
+                                    </div>
+                                    <div class="phone-screen">
+                                        <img src="assets/brightfeats-instagram.jpg"
+                                            alt="@brightfeats Special Needs Resource Publication Instagram account by @abilitiesworkshop"
+                                            width="472" height="1024" loading="lazy">
+                                    </div>
+                                    <div class="phone-home-bar" aria-hidden="true"></div>
+                                </div>
+                                <p class="phone-caption">
+                                    Managed content calendar &amp; graphics for <strong>@brightfeats</strong>.
+                                </p>
+                                <a href="https://www.instagram.com/brightfeats/" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary phone-cta-btn">View
+                                    @brightfeats</a>
+                            </div>
+
+                            <div class="calendar-showcase-panel">
+                                <div class="showcase-panel-head">
+                                    <div>
+                                        <span class="section-kicker">Content Calendar</span>
+                                        <h2 class="showcase-heading">Social Media <em>Graphics</em></h2>
+                                        <p class="showcase-subtext">
+                                            Canva designs for <strong>@brightfeats</strong>. Click any graphic to
+                                            enlarge.
+                                        </p>
+                                    </div>
+                                    <span class="badge badge-accent">9 Designs</span>
+                                </div>
+
+                                <div class="abilities-graphics-grid" id="abilitiesGraphicsGrid">
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/respite-care.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: What Is Respite Care?">
+                                            <img src="assets/abilities-graphics/respite-care.jpg"
+                                                alt="What Is Respite Care infographic for BrightFeats" loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Resource</span>
+                                            <h3>What Is Respite Care?</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/join-newsletter.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Join Our Newsletter">
+                                            <img src="assets/abilities-graphics/join-newsletter.jpg"
+                                                alt="BrightFeats Join Our Newsletter social graphic" loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Email</span>
+                                            <h3>Join Our Newsletter</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/special-needs-binder.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Special Needs Binder Checklist">
+                                            <img src="assets/abilities-graphics/special-needs-binder.jpg"
+                                                alt="What to Keep in Your Special Needs Binder graphic" loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Checklist</span>
+                                            <h3>Special Needs Binder</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/purple-picnic-spotlight.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Epilepsy Association Purple Picnic Event Spotlight">
+                                            <img src="assets/abilities-graphics/purple-picnic-spotlight.jpg"
+                                                alt="Epilepsy Association Purple Picnic event spotlight graphic"
+                                                loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Event</span>
+                                            <h3>Purple Picnic Feature</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/health-healing-expo.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Health and Healing Expo Event Spotlight">
+                                            <img src="assets/abilities-graphics/health-healing-expo.jpg"
+                                                alt="Health and Healing Expo Orlando event spotlight graphic"
+                                                loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Event</span>
+                                            <h3>Health + Healing Expo</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/blue-path-aba-spotlight.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Blue Path ABA Weekly Spotlight">
+                                            <img src="assets/abilities-graphics/blue-path-aba-spotlight.jpg"
+                                                alt="Blue Path ABA Weekly Spotlight social graphic" loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Spotlight</span>
+                                            <h3>Blue Path ABA</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/sensory-friendly-activities.jpg"
+                                            target="_blank" rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Sensory Friendly Activities Infographic">
+                                            <img src="assets/abilities-graphics/sensory-friendly-activities.jpg"
+                                                alt="Did You Know Sensory Friendly Activities graphic" loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Education</span>
+                                            <h3>Sensory Friendly Guide</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/creative-connections-oma.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: Creative Connections Orlando Museum of Art">
+                                            <img src="assets/abilities-graphics/creative-connections-oma.jpg"
+                                                alt="Creative Connections at Orlando Museum of Art event graphic"
+                                                loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Event</span>
+                                            <h3>Creative Connections OMA</h3>
+                                        </div>
+                                    </article>
+
+                                    <article class="graphic-showcase-card">
+                                        <a href="assets/abilities-graphics/resource-guide-issues.jpg" target="_blank"
+                                            rel="noopener noreferrer" class="graphic-thumb-link"
+                                            aria-label="Open full graphic: BrightFeats Resource Guide Issues">
+                                            <img src="assets/abilities-graphics/resource-guide-issues.jpg"
+                                                alt="BrightFeats Resource Guide publication promo graphic"
+                                                loading="lazy">
+                                        </a>
+                                        <div class="graphic-card-foot">
+                                            <span class="badge badge-accent">Publication</span>
+                                            <h3>Resource Guide Issues</h3>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAKERS MARKET (Dominant: Espresso, Secondary: White Cards) -->
+                    <div class="makers-market-section reveal">
+                        <div class="showcase-panel-head">
+                            <div>
+                                <span class="section-kicker">Event</span>
+                                <h2 class="showcase-heading">Makers <em>Market</em></h2>
+                                <p class="showcase-subtext">
+                                    Organized vendor logistics and designed promotional graphics for this community
+                                    market.
+                                </p>
+                            </div>
+                            <span class="badge badge-gold">5 Photos</span>
+                        </div>
+
+                        <div class="makers-role-grid">
+                            <div class="makers-role-card">
+                                <span class="mono-tag">Logistics</span>
+                                <h3>Event Coordination</h3>
+                                <p>Coordinated local makers, vendor outreach, and on-site materials.</p>
+                            </div>
+                            <div class="makers-role-card">
+                                <span class="mono-tag">Outreach</span>
+                                <h3>Event Promotion</h3>
+                                <p>Created promotional graphics, countdowns, and social messaging.</p>
+                            </div>
+                        </div>
+
+                        <div class="abilities-graphics-grid" id="makersMarketGrid">
+                            <article class="graphic-showcase-card">
+                                <a href="assets/makers-market/thank-you-recap-post.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="graphic-thumb-link"
+                                    aria-label="Open full graphic: Makers Market Thank You Recap Post">
+                                    <img src="assets/makers-market/thank-you-recap-post.jpg"
+                                        alt="Abilities Workshop Makers Market Thank You Recap Social Media Graphic"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge">Recap</span>
+                                    <h3>Thank You Graphic</h3>
+                                </div>
+                            </article>
+
+                            <article class="graphic-showcase-card">
+                                <a href="assets/makers-market/market-photo-3.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="graphic-thumb-link"
+                                    aria-label="Open full photo: Abilities Workshop Team Welcome Banner">
+                                    <img src="assets/makers-market/market-photo-3.jpg"
+                                        alt="Abilities Workshop team gathered by Our Purpose banner at Makers Market"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge">Team</span>
+                                    <h3>Our Purpose Banner</h3>
+                                </div>
+                            </article>
+
+                            <article class="graphic-showcase-card">
+                                <a href="assets/makers-market/market-photo-2.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="graphic-thumb-link"
+                                    aria-label="Open full photo: AHA Conference and Apparel Table">
+                                    <img src="assets/makers-market/market-photo-2.jpg"
+                                        alt="Abilities Workshop apparel and AHA Conference QR display table at Makers Market"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge">Signage</span>
+                                    <h3>Conference Station</h3>
+                                </div>
+                            </article>
+
+                            <article class="graphic-showcase-card">
+                                <a href="assets/makers-market/market-photo-1.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="graphic-thumb-link"
+                                    aria-label="Open full photo: Maker Booths and Holiday Market Setup">
+                                    <img src="assets/makers-market/market-photo-1.jpg"
+                                        alt="Maker vendor tents lined with twinkling lights inside Makers Market"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge">Vendors</span>
+                                    <h3>Holiday Booth Row</h3>
+                                </div>
+                            </article>
+
+                            <article class="graphic-showcase-card">
+                                <a href="assets/makers-market/market-photo-5.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="graphic-thumb-link"
+                                    aria-label="Open full photo: Makers Market Community Turnout">
+                                    <img src="assets/makers-market/market-photo-5.jpg"
+                                        alt="Community attendees gathered at the Abilities Workshop Makers Market"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge">Community</span>
+                                    <h3>Market Turnout</h3>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             PAGE 5: THETA ALPHA
+             ================================================================= -->
+        <div class="page-view hidden" id="page-theta" data-page-view="theta">
+            <section class="subpage-banner">
+                <div class="container">
+                    <span class="section-kicker light">Leadership</span>
+                    <h1 class="subpage-title">Theta <em>Alpha</em></h1>
+                    <p class="subpage-lead">
+                        Treasurer &amp; Social Media Committee &bull; ~70 Sisters &bull; Jan 2025 &ndash; Present
+                    </p>
+                </div>
+            </section>
+
+            <section class="section section-softblue" id="theta">
+                <div class="container">
+                    <article class="theta-lead-card reveal">
+                        <div class="featured-meta">
+                            <span class="badge badge-accent">Executive Board</span>
+                            <span class="mono-tag">Theta Alpha Delta</span>
+                        </div>
+                        <div class="featured-grid">
+                            <div class="featured-body">
+                                <h2>Treasurer &amp; Social Committee</h2>
+                                <p class="featured-summary">
+                                    Overseeing budgets, dues, custom merch drops, and event promotions for ~70 members.
+                                </p>
+                                <div class="case-pillars">
+                                    <div class="pillar">
+                                        <strong>Budgets</strong>
+                                        <span>Track member dues and chapter records.</span>
+                                    </div>
+                                    <div class="pillar">
+                                        <strong>Merchandise</strong>
+                                        <span>Design coordination, orders &amp; distribution.</span>
+                                    </div>
+                                    <div class="pillar">
+                                        <strong>Philanthropy</strong>
+                                        <span>Promote chapter events supporting children.</span>
+                                    </div>
+                                </div>
+                                <div class="featured-actions">
+                                    <button type="button" class="btn btn-primary" data-page="banners">See Sorority
+                                        Banners</button>
+                                    <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-secondary">Download Resume</a>
+                                </div>
+                            </div>
+
+                            <div class="featured-highlights" aria-label="Theta Alpha Highlights">
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Scale</span>
+                                    <strong>~70 Members</strong>
+                                    <p>Full budget oversight</p>
+                                </div>
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Role</span>
+                                    <strong>Treasurer</strong>
+                                    <p>Dues &amp; vendor planning</p>
+                                </div>
+                                <div class="highlight-stat">
+                                    <span class="mono-tag">Committee</span>
+                                    <strong>Merch &amp; Social</strong>
+                                    <p>Apparel &amp; event promo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER MERCHANDISE SHOWCASE (Dominant: Espresso, Secondary: White Cards) -->
+                    <div class="merch-showcase-section reveal">
+                        <div class="showcase-panel-head">
+                            <div>
+                                <span class="section-kicker">Apparel</span>
+                                <h2 class="showcase-heading">Chapter <em>Merchandise</em></h2>
+                                <p class="showcase-subtext">
+                                    Custom mockups budgeted and coordinated for ~70 Theta Alpha members.
+                                </p>
+                            </div>
+                            <span class="badge badge-gold">12 Pieces</span>
+                        </div>
+
+                        <div class="merch-live-grid" id="thetaMerchGrid">
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/navy-coastal-tank.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Theta Alpha Navy Coastal Shell Tank">
+                                    <img src="assets/theta-merch/navy-coastal-tank.jpg"
+                                        alt="Navy Theta Alpha coastal shell embroidered tank mockup" loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Min 24 &bull; $21.28</span>
+                                    <h3>Navy Coastal Tank</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/blush-est2006-tank.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Theta Alpha Est. 2006 Blush Tank">
+                                    <img src="assets/theta-merch/blush-est2006-tank.jpg"
+                                        alt="Blush pink Theta Alpha Est. 2006 square-neck tank mockup" loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Min 12&ndash;25 &bull; $22.13</span>
+                                    <h3>Est. 2006 Square Tank</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/white-bow-tee.jpg" target="_blank" rel="noopener noreferrer"
+                                    class="merch-thumb-link"
+                                    aria-label="Open full mockup: Theta Alpha Delta Ribbon Bow Off-Shoulder Tee">
+                                    <img src="assets/theta-merch/white-bow-tee.jpg"
+                                        alt="White and light blue ribbon bow Theta Alpha Delta Est. 2006 off-shoulder tee mockup"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Min 50 &bull; $17.59</span>
+                                    <h3>Blue Bow Off-Shoulder Tee</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/espresso-star-tee.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Espresso Rhinestone Star Theta Alpha Tee">
+                                    <img src="assets/theta-merch/espresso-star-tee.jpg"
+                                        alt="Espresso brown Theta Alpha rhinestone star off-shoulder tee mockup"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Min 50 &bull; $15.54</span>
+                                    <h3>Star Off-Shoulder Tee</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/leopard-star-hoodie.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Cream Blue Leopard Star Theta Alpha Delta Hoodie">
+                                    <img src="assets/theta-merch/leopard-star-hoodie.png"
+                                        alt="Cream Theta Alpha Delta hoodie with light-blue outlined leopard star graphic"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Fleece CAD</span>
+                                    <h3>Leopard Star Hoodie (Blue)</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/pink-leopard-star-hoodie.jpg" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Cream Pink Leopard Star Theta Alpha Delta Hoodie">
+                                    <img src="assets/theta-merch/pink-leopard-star-hoodie.jpg"
+                                        alt="Cream Theta Alpha Delta hoodie with pink outlined leopard star graphic"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Fleece CAD</span>
+                                    <h3>Leopard Star Hoodie (Pink)</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/cream-lounge-shorts.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Cream Theta Alpha Delta Lounge Shorts">
+                                    <img src="assets/theta-merch/cream-lounge-shorts.png"
+                                        alt="Cream lounge shorts with light-blue Greek letters Theta Alpha Delta"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Loungewear</span>
+                                    <h3>Cream &Theta;&Alpha;&Delta; Shorts</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/cream-lounge-pants.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Cream Wide-Leg Lounge Pants">
+                                    <img src="assets/theta-merch/cream-lounge-pants.png"
+                                        alt="Wide-leg cream lounge pants with blush pink Greek letters Theta Alpha Delta"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Loungewear</span>
+                                    <h3>Cream &Theta;&Alpha;&Delta; Pants</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/burgundy-mockneck-pullover.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Burgundy Mock-Neck Theta Alpha Pullover">
+                                    <img src="assets/theta-merch/burgundy-mockneck-pullover.png"
+                                        alt="Burgundy mock-neck sweatshirt with arched white THETA ALPHA lettering"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Fleece CAD</span>
+                                    <h3>Burgundy Mock-Neck</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/burgundy-lounge-pants.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Burgundy Wide-Leg Lounge Pants">
+                                    <img src="assets/theta-merch/burgundy-lounge-pants.png"
+                                        alt="Wide-leg burgundy lounge pants with white waistband Greek letter patch"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Loungewear</span>
+                                    <h3>Burgundy Wide-Leg Pants</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/striped-mockneck-pullover.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Burgundy & Cream Striped Mock-Neck Pullover">
+                                    <img src="assets/theta-merch/striped-mockneck-pullover.png"
+                                        alt="Burgundy and cream horizontal striped mock-neck THETA ALPHA pullover CAD"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Stripe CAD</span>
+                                    <h3>Striped Mock-Neck</h3>
+                                </div>
+                            </article>
+
+                            <article class="merch-item-card">
+                                <a href="assets/theta-merch/striped-lounge-pants.png" target="_blank"
+                                    rel="noopener noreferrer" class="merch-thumb-link"
+                                    aria-label="Open full mockup: Burgundy & Cream Striped Lounge Pants">
+                                    <img src="assets/theta-merch/striped-lounge-pants.png"
+                                        alt="Wide-leg burgundy and cream striped lounge pants CAD with waistband patch"
+                                        loading="lazy">
+                                </a>
+                                <div class="graphic-card-foot">
+                                    <span class="badge badge-accent">Stripe CAD</span>
+                                    <h3>Striped Wide-Leg Pants</h3>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="achievements-grid theta-pillars-grid">
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">Pillar 01</span>
+                                <span class="badge badge-accent">Finance</span>
+                            </div>
+                            <h3>Financial Records</h3>
+                            <p class="card-desc">Track dues and allocate chapter budgets responsibly.</p>
+                        </article>
+
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">Pillar 02</span>
+                                <span class="badge badge-accent">Apparel</span>
+                            </div>
+                            <h3>Merch Drops</h3>
+                            <p class="card-desc">Design, budget, and distribute original chapter gear.</p>
+                        </article>
+
+                        <article class="achievement-card reveal">
+                            <div class="card-top">
+                                <span class="mono-tag">Pillar 03</span>
+                                <span class="badge badge-accent">Events</span>
+                            </div>
+                            <h3>Philanthropy</h3>
+                            <p class="card-desc">Promote chapter gatherings supporting underserved children.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- SINGLE UNIFIED FOOTER (CONTACT + LINKS) -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-cta-block">
+                <h2 class="footer-cta-title">Let's <em>Connect.</em></h2>
+                <p class="footer-cta-lead">
+                    Open to AD/PR internships &amp; custom Orlando Bel's Banners orders.
+                </p>
+
+                <div class="contact-actions">
+                    <a href="mailto:Ballard5isabel@gmail.com" class="btn btn-footer-accent">Email
+                        Ballard5isabel@gmail.com</a>
+                    <button type="button" class="btn btn-outline-light" id="copyEmailBtn"
+                        data-email="Ballard5isabel@gmail.com">Copy Email</button>
+                    <a href="https://www.linkedin.com/in/isabelballard/" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline-light">LinkedIn</a>
+                    <a href="https://www.instagram.com/bels_banners/" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline-light">Instagram: @bels_banners</a>
+                </div>
+
+                <div class="contact-direct">
+                    <span>Phone: <a href="tel:+18137030546">(813) 703-0546</a></span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span>Orlando, FL</span>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="work" class="vault-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-subtitle">The Vault</h2>
-                <h3 class="section-title">Selected Works.</h3>
+            <div class="footer-bar">
+                <div class="footer-links" aria-label="Footer Navigation">
+                    <a href="#home" data-page="home">Home</a>
+                    <a href="#portfolio" data-page="portfolio">Portfolio</a>
+                    <a href="#banners" data-page="banners">Bel's Banners</a>
+                    <a href="#abilities" data-page="abilities">Abilities Workshop</a>
+                    <a href="#theta" data-page="theta">Theta Alpha</a>
+                    <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+                </div>
+                <span class="footer-copy">&copy; 2026 Isabel Ballard</span>
             </div>
-
-            <div class="portfolio-grid">
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775751360/Final_Report_-_Fall_2025_-_OWC_Team_4_compressed_fpok9p.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">🤝</div>
-                    <h3>Oviedo Women's Club</h3>
-                    <p>Comprehensive final report and strategic communication campaign.</p>
-                    <span class="card-link-text">Read Report &rarr;</span>
-                </a>
-
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775749764/News_Release_uyemb1.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">📰</div>
-                    <h3>News Release</h3>
-                    <p>Strategic communication drop designed for external media distribution.</p>
-                    <span class="card-link-text">View Document &rarr;</span>
-                </a>
-
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775749765/News_Value_td1znh.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">💡</div>
-                    <h3>News Value</h3>
-                    <p>Analytical breakdown detailing the core elements of brand storytelling.</p>
-                    <span class="card-link-text">View Document &rarr;</span>
-                </a>
-
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775749765/Which_House_Will_You_Pick_xtcgti.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">🏠</div>
-                    <h3>Audience Segmentation</h3>
-                    <p>Creative campaign assets and targeted demographic strategy.</p>
-                    <span class="card-link-text">View Document &rarr;</span>
-                </a>
-
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775749764/Pitch_Prep_Work_ctpkha.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">🎤</div>
-                    <h3>Pitch Prep Work</h3>
-                    <p>Internal documentation and framing notes for media relations outreach.</p>
-                    <span class="card-link-text">View Document &rarr;</span>
-                </a>
-
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775749894/document_kzrhow.pdf" target="_blank" rel="noopener noreferrer" class="project-card">
-                    <div class="project-visual">📁</div>
-                    <h3>Portfolio Overview</h3>
-                    <p>A comprehensive overview of recent public relations deliverables.</p>
-                    <span class="card-link-text">View Document &rarr;</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-subtitle">Inquiries</h2>
-                <h3 class="section-title">Let's Talk.</h3>
-            </div>
-
-            <div class="contact-actions">
-                <a href="mailto:ballard5isabel@gmail.com" class="btn-editorial">Email Me</a>
-                <a href="https://www.linkedin.com/in/isabelballard/" target="_blank" rel="noopener noreferrer" class="btn-editorial">LinkedIn</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-grid">
-            <div>
-                <div class="footer-brand">Isabel<span>.</span></div>
-                <p class="footer-bio">An AD/PR strategist studying at the University of Central Florida, specializing in crafting narratives that resonate and inspire action.</p>
-            </div>
-            
-            <div>
-                <h4 class="footer-heading">Sitemap</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">The Strategist</a></li>
-                    <li><a href="#experience">The Journey</a></li>
-                    <li><a href="#work">The Vault</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="footer-heading">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="https://www.linkedin.com/in/isabelballard/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a href="mailto:Ballard5isabel@gmail.com">Email Me</a></li>
-                    <li><a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1775750920/Isabel_Resume_NEW_aff02g.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="footer-copyright">
-            &copy; 2026 Isabel Ballard. Designed for impact.
         </div>
     </footer>
 
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navOverlay = document.getElementById('navOverlay');
-        const navLinks = document.querySelectorAll('.nav-link');
+    <!-- CAMPAIGN BRIEF MODAL -->
+    <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        aria-hidden="true">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" id="closeBriefModal" aria-label="Close modal">&times;</button>
+            <span class="mono-tag" id="modalTag"></span>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalPdfLink">Open
+                    Full PDF</a>
+                <button type="button" class="btn btn-secondary" id="modalDismissBtn">Close</button>
+            </div>
+        </div>
+    </div>
 
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navOverlay.classList.toggle('active');
-            document.body.style.overflow = navOverlay.classList.contains('active') ? 'hidden' : 'auto';
-        });
+    <!-- INSTAGRAM POST LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="igPostModal" role="dialog" aria-modal="true" aria-labelledby="igModalTitle"
+        aria-hidden="true">
+        <div class="modal-panel ig-post-modal">
+            <button type="button" class="modal-close" id="closeIgModal" aria-label="Close post preview">&times;</button>
+            <div class="ig-modal-media" id="igModalMedia"></div>
+            <div class="ig-modal-info">
+                <div class="ig-modal-user">
+                    <img src="assets/bels-banners-avatar.jpg" alt="Bel's Banners avatar" width="36" height="36">
+                    <div>
+                        <strong>bels_banners</strong>
+                        <span id="igModalSubmeta">Custom Party &amp; Event Banners</span>
+                    </div>
+                </div>
+                <h3 class="ig-modal-title" id="igModalTitle"></h3>
+                <p class="ig-modal-caption" id="igModalCaption"></p>
+                <div class="ig-modal-stats" id="igModalStats"></div>
+                <div class="ig-modal-actions">
+                    <a href="https://www.instagram.com/bels_banners/" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary" id="igModalPermalink">View on Instagram</a>
+                    <a href="mailto:Ballard5isabel@gmail.com?subject=Custom%20Party%20Banner%20Inquiry%20-%20Bel's%20Banners"
+                        class="btn btn-secondary">Order Similar Banner</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navOverlay.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            });
-        });
-    </script>
+    <!-- RESUME LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-label="Full Resume Preview"
+        aria-hidden="true">
+        <div class="modal-panel modal-panel-wide">
+            <button type="button" class="modal-close" id="closeResumeModal"
+                aria-label="Close resume preview">&times;</button>
+            <img src="assets/resume-preview.png" alt="Full-size resume of Isabel Ballard" class="resume-modal-img">
+            <div class="modal-footer">
+                <a href="assets/Isabel_Ballard_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary">Download PDF</a>
+                <button type="button" class="btn btn-secondary" id="resumeDismissBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=10"></script>
 </body>
+
 </html>
