@@ -1,0 +1,77 @@
+{
+  "profile": {
+    "username": "bels_banners",
+    "name": "Bel's Banners",
+    "category": "Custom Party & Event Banners",
+    "biography": "Custom hand-painted paper party banners\nEvent photo backdrops for birthdays, grad, Greek life & celebrations\nOrlando, FL • DM @bels_banners or email to order",
+    "followers_count": 124,
+    "follows_count": 176,
+    "media_count": 12,
+    "profile_picture_url": "https://res.cloudinary.com/t3yg3sr4/image/upload/f_auto,q_auto,w_320/v1798688306/Bels_Banners_Logo.png",
+    "instagram_url": "https://www.instagram.com/bels_banners/"
+  },
+  "highlights": [
+    { "id": "all", "label": "All Themes", "icon": "🩵" },
+    { "id": "birthday", "label": "Birthdays", "icon": "🎂" },
+    { "id": "grad", "label": "Grad & UCF", "icon": "🎓" },
+    { "id": "greek", "label": "Greek Life", "icon": "🎀" },
+    { "id": "gameday", "label": "Game Day", "icon": "🏈" },
+    { "id": "seasonal", "label": "Seasonal", "icon": "🥂" }
+  ],
+  "preview_slots": [
+    {
+      "id": "slot-1",
+      "theme": "birthday",
+      "title": "Milestone Birthday Backdrop",
+      "subtitle": "Custom Hand-Painted Paper Banner",
+      "palette": ["#F7E6EC", "#C95A82", "#1E293B"],
+      "motif": "ribbon",
+      "caption": "Sample showcase slot — connect your Instagram API token or upload banner photos to auto-display your 12 live @bels_banners posts."
+    },
+    {
+      "id": "slot-2",
+      "theme": "grad",
+      "title": "Graduation Photo Backdrop",
+      "subtitle": "Class Celebrations & Porch Drops",
+      "palette": ["#EFE8D8", "#B6862C", "#18181B"],
+      "motif": "stars",
+      "caption": "Sample showcase slot — custom painted graduation banners sized for doorways, walls, and outdoor photo walls."
+    },
+    {
+      "id": "slot-3",
+      "theme": "greek",
+      "title": "Sorority Banners",
+      "subtitle": "Chapter Events & Philanthropy",
+      "palette": ["#E6EEF5", "#4D7EA8", "#1F2A44"],
+      "motif": "bow",
+      "caption": "Sample showcase slot — custom painted chapter crests, Big Little themes, and semi-formal photo backdrops."
+    },
+    {
+      "id": "slot-4",
+      "theme": "gameday",
+      "title": "Tailgate & Game Day",
+      "subtitle": "Campus & Watch-Party Backdrops",
+      "palette": ["#F5EFE2", "#274C8C", "#B85D3B"],
+      "motif": "pennant",
+      "caption": "Sample showcase slot — bold lettering and school-color artwork painted on heavyweight roll paper."
+    },
+    {
+      "id": "slot-5",
+      "theme": "seasonal",
+      "title": "Bridal, Bachelorette & Showers",
+      "subtitle": "Personalized Event Signage",
+      "palette": ["#F9ECE8", "#B85D3B", "#3A2D28"],
+      "motif": "floral",
+      "caption": "Sample showcase slot — custom color-matched event backdrops tailored to your party mood board."
+    },
+    {
+      "id": "slot-6",
+      "theme": "birthday",
+      "title": "Themed Party & Photo Ops",
+      "subtitle": "Made-to-Order Statement Pieces",
+      "palette": ["#EBF2EE", "#2E6F5E", "#1B2A25"],
+      "motif": "confetti",
+      "caption": "Sample showcase slot — lightweight paper banners easy to hang indoors or outdoors for social-ready photos."
+    }
+  ]
+}

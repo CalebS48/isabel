@@ -4371,9 +4371,9 @@
                             </div>
                             <div class="ig-sync-notice" id="igSyncNotice">
                                 <p>
-                                    <strong>Connected via Zapier &amp; Google Drive (124 followers).</strong>
-                                    Drop a photo into <code>Bels_Banners Portfolio</code> for a single post, or add a
-                                    subfolder named with your caption for a carousel.
+                                    <strong>Connected to Google Drive (<code>Bels_Banners Portfolio</code>).</strong>
+                                    Organize posts as <code>Category &rarr; Post folder &rarr; Photos</code> (1 photo =
+                                    single post, 2+ photos = carousel).
                                 </p>
                             </div>
                             <div class="ig-panel" id="igPostsPanel" role="tabpanel" aria-labelledby="igTabPosts">
@@ -5171,8 +5171,9 @@
                     const dateLabel = item.timestamp
                         ? new Date(item.timestamp).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
                         : "";
+                    const isDriveSource = String(item.source || "").startsWith("google_drive") || item.source === "netlify_blobs_cache";
                     submeta.textContent = [item.category, dateLabel].filter(Boolean).join(" • ")
-                        || (item.source === "google_drive_zapier" ? "Custom Banner Backdrop" : "Instagram Post");
+                        || (isDriveSource ? "Custom Banner Backdrop" : "Instagram Post");
                     title.textContent = "Bel's Banners";
                     caption.textContent = item.caption || "Custom hand-painted party banner by @bels_banners.";
                     const statsParts = [];
@@ -5181,7 +5182,7 @@
                     if (typeof item.comments_count === "number") statsParts.push(`${item.comments_count} comments`);
                     stats.textContent = statsParts.join(" • ");
                     permalink.href = item.permalink || "https://www.instagram.com/bels_banners/";
-                    permalink.textContent = item.source === "google_drive_zapier" ? "Follow @bels_banners on Instagram" : "View Post on Instagram";
+                    permalink.textContent = isDriveSource ? "Follow @bels_banners on Instagram" : "View Post on Instagram";
                 } else {
                     activeCarouselImages = [];
                     activeCarouselIndex = 0;
@@ -5294,13 +5295,14 @@ ${getMotifSvg(slot.motif, accent)}
             }
             function pickCategoryIcon(name) {
                 const lower = String(name || "").toLowerCase();
-                if (lower.includes("birthday")) return "🎂";
+                if (lower.includes("birthday") || lower.includes("bday")) return "🎂";
                 if (lower.includes("grad")) return "🎓";
-                if (lower.includes("holiday") || lower.includes("christmas")) return "✨";
+                if (lower.includes("holiday") || lower.includes("christmas") || lower.includes("xmas")) return "✨";
                 if (lower.includes("halloween") || lower.includes("halloweekend")) return "🎃";
-                if (lower.includes("sorority") || lower.includes("little") || lower.includes("greek") || lower.includes("philanthrop")) return "🎀";
-                if (lower.includes("engage") || lower.includes("bridal") || lower.includes("wedding") || lower.includes("event")) return "💍";
-                if (lower.includes("game") || lower.includes("tailgate")) return "🏈";
+                if (lower.includes("big little") || lower.includes("sorority") || lower.includes("little") || lower.includes("greek") || lower.includes("philanthrop")) return "🎀";
+                if (lower.includes("engage") || lower.includes("bridal") || lower.includes("bach") || lower.includes("wedding") || lower.includes("event")) return "💍";
+                if (lower.includes("baby") || lower.includes("shower")) return "🧸";
+                if (lower.includes("game") || lower.includes("tailgate") || lower.includes("sport")) return "🏈";
                 if (lower.includes("order")) return "📝";
                 return "✨";
             }
@@ -5347,6 +5349,79 @@ ${total > 1 ? `<div class="ig-order-thumbs">${thumbs}</div>` : ""}`;
                 igOrderGuide.classList.remove("hidden");
                 igOrderFallback.classList.add("hidden");
             }
+            function applyLiveDrivePayload(live) {
+                if (!live) return false;
+                if (live.profile) applyProfileData(live.profile);
+                if (Array.isArray(live.howToOrder) && live.howToOrder.length) {
+                    howToOrderSlides = live.howToOrder;
+                    howToOrderIndex = 0;
+                    renderHowToOrderGuide();
+                }
+                if (live.configured && Array.isArray(live.posts) && live.posts.length) {
+                    igMode = "live";
+                    currentPosts = live.posts;
+                    if (igSyncNotice) igSyncNotice.classList.add("hidden");
+                    const categories = Array.isArray(live.categories) && live.categories.length
+                        ? live.categories
+                        : [...new Set(live.posts.map((p) => p.category).filter(Boolean))];
+                    if (categories.length) {
+                        activeTheme = "all";
+                        renderHighlights([
+                            { id: "all", label: "All Posts", icon: "\u{1FA75}" },
+                            ...categories.map((cat) => ({
+                                id: cat,
+                                label: formatHighlightLabel(cat),
+                                icon: pickCategoryIcon(cat)
+                            }))
+                        ]);
+                        igHighlights.classList.remove("hidden");
+                    } else {
+                        igHighlights.classList.add("hidden");
+                    }
+                    return true;
+                }
+                return false;
+            }
+            function buildLocalDriveFallback(raw) {
+                const rawPosts = Array.isArray(raw?.posts) ? raw.posts : [];
+                const posts = rawPosts.map((p) => {
+                    const imgs = (Array.isArray(p.images) && p.images.length ? p.images : [{ id: p.id }])
+                        .filter((img) => img && img.id)
+                        .map((img) => `https://lh3.googleusercontent.com/d/${encodeURIComponent(img.id)}=w1000`);
+                    if (!imgs.length) return null;
+                    return {
+                        id: p.id,
+                        title: p.title || "",
+                        caption: p.caption || "Custom hand-painted party banner by @bels_banners",
+                        category: p.category || null,
+                        media_type: imgs.length > 1 ? "CAROUSEL_ALBUM" : "IMAGE",
+                        display_image: imgs[0],
+                        media_url: imgs[0],
+                        images: imgs,
+                        permalink: "https://www.instagram.com/bels_banners/",
+                        timestamp: p.createdAt || null,
+                        source: "google_drive"
+                    };
+                }).filter(Boolean);
+                const howToOrder = (Array.isArray(raw?.howToOrder) ? raw.howToOrder : [])
+                    .filter((s) => s && s.id)
+                    .map((s) => ({
+                        id: s.id,
+                        title: s.title || "",
+                        caption: s.caption || "How to Order Your Banner",
+                        image: `https://lh3.googleusercontent.com/d/${encodeURIComponent(s.id)}=w1200`
+                    }));
+                const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+                return {
+                    configured: posts.length > 0,
+                    source: "google_drive",
+                    profile: { media_count: posts.length },
+                    categories,
+                    howToOrder,
+                    posts
+                };
+            }
             async function initBelsBanners() {
                 try {
                     const localRes = await fetch("data/bels-banners.json");
@@ -5358,37 +5433,23 @@ ${total > 1 ? `<div class="ig-order-thumbs">${thumbs}</div>` : ""}`;
                     }
                 } catch {
                 }
+                let loadedLive = false;
                 try {
                     const apiRes = await fetch("/api/bels-banners", { cache: "no-store" });
                     if (apiRes.ok) {
-                        const live = await apiRes.json();
-                        if (live.profile) applyProfileData(live.profile);
-                        if (Array.isArray(live.howToOrder) && live.howToOrder.length) {
-                            howToOrderSlides = live.howToOrder;
-                            howToOrderIndex = 0;
-                            renderHowToOrderGuide();
-                        }
-                        if (live.configured && Array.isArray(live.posts) && live.posts.length) {
-                            igMode = "live";
-                            currentPosts = live.posts;
-                            if (igSyncNotice) igSyncNotice.classList.add("hidden");
-                            if (Array.isArray(live.categories) && live.categories.length) {
-                                activeTheme = "all";
-                                renderHighlights([
-                                    { id: "all", label: "All Posts", icon: "\u{1FA75}" },
-                                    ...live.categories.map((cat) => ({
-                                        id: cat,
-                                        label: formatHighlightLabel(cat),
-                                        icon: pickCategoryIcon(cat)
-                                    }))
-                                ]);
-                                igHighlights.classList.remove("hidden");
-                            } else {
-                                igHighlights.classList.add("hidden");
-                            }
-                        }
+                        loadedLive = applyLiveDrivePayload(await apiRes.json());
                     }
                 } catch {
+                }
+                if (!loadedLive) {
+                    try {
+                        const feedRes = await fetch("https://drive.usercontent.google.com/download?id=1BIBtZD_ToizoOW9MMtWVMR3B0t-JzRbA&export=download", { cache: "no-store" });
+                        if (feedRes.ok) {
+                            const rawFeed = await feedRes.json();
+                            applyLiveDrivePayload(buildLocalDriveFallback(rawFeed));
+                        }
+                    } catch {
+                    }
                 }
                 renderGrid();
             }
